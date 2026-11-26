@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Exam Challenge</title>
+<style>
+body {
+    background:#f3edfa;
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+h1 {color:#8055a5;}
+.box {
+    background:white;
+    padding:20px;
+    margin:15px auto;
+    max-width:450px;
+    border-radius:15px;
+    box-shadow:0 3px 10px #d5c5e5;
+}
+button {
+    background:#9875bd;
+    color:white;
+    border:0;
+    padding:12px;
+    margin:6px;
+    border-radius:10px;
+    cursor:pointer;
+}
+button:hover {background:#704b99;}
+#question {font-size:18px;}
+</style>
+</head>
+<body>
+
+<h1>🌸 EXAM CHALLENGE</h1>
+<h3>Сессияға дайындық платформасы</h3>
+<p>Өз пәніңді таңда және біліміңді тексер!</p>
+
+<div class="box" id="menu">
+<h2>📚 6 пән</h2>
+<button onclick="start(0)">Зоология</button>
+<button onclick="start(1)">АКТ</button>
+<button onclick="start(2)">Ұлттық тәрбие</button>
+<button onclick="start(3)">Экология</button>
+<button onclick="start(4)">Биоалуантүрлілік</button>
+<button onclick="start(5)">Бейорганикалық химия</button>
+</div>
+
+<div class="box" id="quiz" style="display:none">
+<h3 id="subject"></h3>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="next()">Келесі сұрақ ➜</button>
+<button onclick="back()">Басты бет</button>
+</div>
+
+<script>
+let subjects = [
+"Зоология","АКТ","Ұлттық тәрбие",
+"Экология","Биоалуантүрлілік","Бейорганикалық химия"
+];
+
+let questions = [
+[
+["Сүтқоректілердің денесі немен қапталған?",["Қауырсын","Түк","Қабыршақ"],1],
+["Жүрегі неше камералы?",["2","3","4"],2]
+],
+[
+["HTML не үшін қолданылады?",["Веб-бет құру","Сурет салу","Есептеу"],0],
+["Ақпараттың ең кіші өлшем бірлігі?",["Байт","Бит","Килобайт"],1]
+],
+[
+["Ұлттық тәрбиенің негізгі мақсаты?",["Ұлттық құндылықтарды сақтау","Тек спорт","Тек ойын"],0],
+["Адамгершілікке не жатады?",["Құрмет","Немқұрайлылық","Жауапсыздық"],0]
+],
+[
+["Экология нені зерттейді?",["Ағзалардың ортамен байланысын","Тек өсімдіктерді","Тек жануарларды"],0],
+["Ауаның ластануына не әсер етеді?",["Орман","Өнеркәсіп түтіні","Жаңбыр"],1]
+],
+[
+["Биоалуантүрлілік дегеніміз не?",["Тірі ағзалардың алуан түрлілігі","Тек жануарлар","Тек өсімдіктер"],0],
+["Қазақстанның Қызыл кітабы не үшін қажет?",["Сирек түрлерді қорғау","Аң аулау","Өсімдіктерді жинау"],0]
+],
+[
+["Судың химиялық формуласы?",["CO2","H2O","O2"],1],
+["Қышқылдық ортада pH қандай?",["7-ден төмен","7-ге тең","7-ден жоғары"],0]
+]
+];
+
+let current = 0, index = 0, score = 0;
+
+function start(n) {
+current=n; index=0; score=0;
+document.getElementById("menu").style.display="none";
+document.getElementById("quiz").style.display="block";
+show();
+}
+
+function show() {
+let q=questions[current][index];
+document.getElementById("subject").innerText=subjects[current];
+document.getElementById("question").innerText=
+(index+1)+". "+q[0];
+document.getElementById("result").innerText="";
+let a=document.getElementById("answers");
+a.innerHTML="";
+q[1].forEach((v,i)=>{
+let b=document.createElement("button");
+b.innerText=v;
+b.onclick=()=>{
+if(i===q[2]) score++;
+document.getElementById("result").innerText=
+i===q[2]?"Дұрыс жауап! 🎉":"Қате жауап!";
+a.innerHTML="";
+};
+a.appendChild(b);
+});
+}
+
+function next() {
+if(index<questions[current].length-1){
+index++; show();
+}else{
+document.getElementById("question").innerText=
+"Тест аяқталды! Нәтижең: "+score+
+"/"+questions[current].length;
+document.getElementById("answers").innerHTML="";
+document.getElementById("result").innerText="Жарайсың! 🌷";
+}
+}
+
+function back(){
+document.getElementById("quiz").style.display="none";
+document.getElementById("menu").style.display="block";
+}
+</script>
+</body>
+</html>
